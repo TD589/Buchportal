@@ -30,3 +30,4 @@ BookPortal/.cache/
 *.tar
 *.tar.gz
 firebase/firebase_service_account.json
+BookPortal/win-unpacked/
