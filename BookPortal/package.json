@@ -1,0 +1,25 @@
+{
+  "name": "buchportal",
+  "version": "1.0.0",
+  "description": "Buchportal Desktop-App mit Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.buchportal.desktop",
+    "productName": "Buchportal",
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "directories": {
+      "buildResources": "assets"
+    }
+  }
+}

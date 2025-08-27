@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Electron Notification Test</title>
+  <link rel="stylesheet" href="/buchportal/static/style.css">
+</head>
+<body>
+  <h1>🔔 Test für Desktop-Benachrichtigung</h1>
+
+  <button onclick="sendNotification()">Benachrichtigung senden</button>
+
+<script>
+  console.log("API vorhanden?", window.buchportalAPI);
+</script>
+
+
+  <script>
+    function sendNotification() {
+      if (window.buchportalAPI && window.buchportalAPI.notify) {
+        window.buchportalAPI.notify("📢 Testnachricht", "Dies ist eine Nachricht nur für die Electron-App.");
+      } else {
+        alert("Electron-API nicht verfügbar. Wahrscheinlich bist du im Browser.");
+      }
+    }
+  </script>
+</body>
+<script>
+  console.log("🔍 TEST: window.buchportalAPI = ", window.buchportalAPI);
+</script>
+
+</html>

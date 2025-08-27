@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Versionen verwalten</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <img src="{{ url_for('static', filename='ancientb.webp') }}?v={{ cache_bust }}" alt="Hintergrundbild"
+     style="position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -1; opacity: 0.25;">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ cache_bust }}">
+    <style>
+        .version-header {
+            background-color: #f5deb3;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+        .version-content {
+            display: none;
+            padding: 10px;
+            background: #fefaf3;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Versionen von "{{ book.title }}"</h1>
+
+<ul>
+  {% for version in versions %}
+    <li>
+      <div class="version-header" onclick="toggleContent({{ version.id }})">
+        <strong>ID:</strong> {{ version.id }} – {{ version.timestamp.strftime('%d.%m.%Y %H:%M') }}
+        <a href="{{ url_for('admin.restore_version', version_id=version.id) }}" style="float:right;">🕘 Wiederherstellen</a>
+      </div>
+      <div id="content-{{ version.id }}" class="version-content">
+        {{ version.content|safe }}
+      </div>
+    </li>
+  {% endfor %}
+</ul>
+
+<a class="btn-back" href="{{ url_for('admin.book_list') }}">← Zurück zur Bücherliste</a>
+
+<script>
+  function toggleContent(id) {
+    const el = document.getElementById("content-" + id);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+/* Allgemeine Einstellungen */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: -3;
+    pointer-events: none;
+}
+
+.format-tools {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.format-tools button {
+  background-color: #f5deb3;
+  border: 1px solid #d2b48c;
+  border-radius: 6px;
+  padding: 5px 10px;
+  margin: 0 5px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #3e2f1c;
+}
+
+
+.highlighted-list {
+    background-color: rgba(255, 250, 230, 0.9); /* Helles Pergamentbeige */
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    color: #3e2f1c; /* Dunkler Text */
+}
+
+.highlighted-list li {
+    margin-bottom: 8px;
+}
+
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url("https://cyanchampion5.damnserver.com:444/buchportal/static/ancientb.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* optional: bleibt beim Scrollen fixiert */
+    font-family: 'Georgia', serif;
+    color: #b57902; /* helles Gold-Gelb */
+    background-color: #3e2f1c; /* fallback, falls Bild nicht sichtbar */
+    position: relative;
+    overflow-x: hidden;
+}
+
+
+/* Container für Inhalte mit Hintergrundüberlagerung */
+main, .content {
+    background-color: rgba(255, 248, 240, 0.9);
+    margin: 20px auto;
+    padding: 20px;
+    max-width: 960px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+/* Überschriften */
+h1, h2 {
+    color: #db9112;
+    text-align: center;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    color: #f4d03f;
+    font-weight: bold;
+}
+a:hover {
+    color: #f39c12;
+    text-decoration: underline;
+}
+
+/* Tabellen */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fffaf0;
+}
+
+th, td {
+    color: #2c1b10;
+    border: 1px solid #d2b48c;
+    padding: 10px;
+    text-align: left;
+}
+
+/* Formulare */
+form {
+    background-color: #fffaf0;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+input, textarea, select, button {
+    background-color: #fef9e7;
+    color: #3e2f1c;
+    border: 1px solid #c2a679;
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+/* Buttons */
+button {
+    background-color: #8B4513;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s;
+}
+button:hover {
+    background-color: #5c3317;
+}
+
+/* Zurück-Button */
+.back-button {
+    display: inline-block;
+    background-color: #deb887;
+    color: #3e2f1c;
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+.back-button:hover {
+    background-color: #c2a679;
+}
+
+/* Bilder */
+img {
+    max-width: 100%;
+    border-radius: 8px;
+    border: 1px solid #d2b48c;
+    margin: 10px 0;
+}
+
+.btn-back {
+    background-color: #f5b041;
+    color: #3e2f1c;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 0;
+}
+.btn-back:hover {
+    background-color: #f39c12;
+}
+
+.book-content {
+    background-color: #fefaf3; /* sehr helles Pergamentbeige */
+    padding: 20px;
+    border-radius: 12px;
+    margin: 30px auto;
+    max-width: 800px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    color: #3e2f1c; /* dunkles Braun für Lesbarkeit */
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+
+.floating-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 248, 240, 0.95); /* fast weiß, leicht transparent */
+    color: #3e2f1c;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+.floating-header a {
+    color: #8B4513;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background-color: #f5deb3;
+    transition: background-color 0.3s;
+    line-height: 1.4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+}
+
+.floating-header a:hover {
+    background-color: #e0c69e;
+}
+
+
+
+.logout-button {
+    background-color: #c0392b;
+    color: white;
+}
+.logout-button:hover {
+    background-color: #922b21;
+}
+
+
+/* Mobile Optimierung */
+@media screen and (max-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+
+    .content, main {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    table, th, td {
+        font-size: 14px;
+    }
+
+    input, textarea, select, button {
+        font-size: 16px;
+    }
+}
+    a,
+    .floating-header a,
+    .btn-back,
+    button {
+        font-size: 14px;
+    }

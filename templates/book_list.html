@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <img src="{{ url_for('static', filename='ancientb.webp') }}?v={{ cache_bust }}" alt="Hintergrundbild"
+         style="position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+                object-fit: cover; z-index: -1; opacity: 0.25;">
+    <title>Bücherliste</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ cache_bust }}">
+
+    <style>
+      .book-list {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 20px;
+          justify-content: center;
+          padding: 20px;
+      }
+
+      .book-card {
+          background-color: rgba(255, 248, 240, 0.95);
+          border-radius: 10px;
+          box-shadow: 0 0 10px rgba(0,0,0,0.2);
+          overflow: hidden;
+          max-width: 200px;
+          text-align: center;
+          transition: transform 0.2s;
+      }
+
+      .book-card:hover {
+          transform: scale(1.02);
+      }
+
+      .book-card img {
+          width: 100%;
+          height: auto;
+          display: block;
+          border-bottom: 1px solid #d2b48c;
+      }
+
+      .book-card-title {
+          padding: 10px;
+          font-weight: bold;
+          color: #3e2f1c;
+      }
+
+      .book-card-title small {
+          display: block;
+          font-size: 0.8em;
+          color: #888;
+          margin-top: 4px;
+      }
+
+      @media (max-width: 768px) {
+          .book-card {
+              max-width: 45%;
+          }
+      }
+
+      @media (max-width: 480px) {
+          .book-card {
+              max-width: 90%;
+          }
+      }
+    </style>
+</head>
+<body>
+  <h1>Bücher</h1>
+  <a class="btn-back" href="{{ url_for('main.dashboard') }}">← Zurück zum Dashboard</a>
+
+  <div class="book-list">
+    {% for book in books %}
+    <div class="book-card">
+      <a href="{{ url_for('book.book_detail', book_id=book.id) }}">
+        <img src="{{ book.cover_url or url_for('static', filename='covers/default.jpg') }}" alt="Cover von {{ book.title }}">
+      </a>
+      <div class="book-card-title">
+        {{ book.title }}
+        {% if current_user.role == 'admin' %}
+          <small>ID: {{ book.id }}</small>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

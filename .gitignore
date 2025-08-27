@@ -1,0 +1,31 @@
+# Python / Flask
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Secrets / Runtime
+.env
+instance/
+
+# Node/Electron
+node_modules/
+BookPortal/node_modules/
+BookPortal/dist/
+BookPortal/out/
+BookPortal/build/
+BookPortal/.cache/
+*.map
+
+# Desktop-Build-Artefakte
+*.exe
+*.dmg
+*.AppImage
+*.asar
+
+# Sonstiges
+*.zip
+*.tar
+*.tar.gz

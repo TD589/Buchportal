@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <img src="{{ url_for('static', filename='ancientb.webp') }}?v={{ cache_bust }}" alt="Hintergrundbild"
+     style="position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -1; opacity: 0.25;">
+    <title>Nutzer</title>	
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ cache_bust }}">
+</head>
+<h1>Benutzerverwaltung</h1>
+<a class="btn-back" href="{{ url_for('main.dashboard') }}">← Zurück zum Dashboard</a>
+
+<a href="{{ url_for('admin.create_user') }}">➕ Neuer Benutzer</a><br><br>
+
+<table border="1">
+    <tr><th>ID</th><th>Email</th><th>Rolle</th><th>Löschen</th></tr>
+    {% for user in users %}
+    <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td>
+            <form method="POST" action="{{ url_for('admin.delete_user', user_id=user.id) }}" onsubmit="return confirm('Benutzer wirklich löschen?');">
+                <button type="submit">🗑</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>

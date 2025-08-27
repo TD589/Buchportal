@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Pushnachricht senden</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <img src="{{ url_for('static', filename='ancientb.webp') }}?v={{ cache_bust }}" alt="Hintergrundbild"
+     style="position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -1; opacity: 0.25;">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ cache_bust }}">
+</head>
+<body>
+
+<h2>Pushnachricht senden</h2>
+<p><a class="btn-back" href="{{ url_for('main.dashboard') }}">← Zurück zum Dashboard</a></p>
+
+<form method="POST" action="{{ url_for('admin.send_push') }}">
+    <label for="title">Titel:</label><br>
+    <input type="text" id="title" name="title" required><br><br>
+
+    <label for="body">Nachricht:</label><br>
+    <textarea id="body" name="body" rows="4" cols="50" required></textarea><br><br>
+
+    <button type="submit">📣 Senden</button>
+</form>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class="flashes">
+      {% for category, message in messages %}
+        <li class="{{ category }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+
+<script>
+  function tryDesktopNotify(title, body) {
+    if (window.buchportalAPI && window.buchportalAPI.notify) {
+      window.buchportalAPI.notify(title, body);
+    }
+  }
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        {% if "Push gesendet" in message %}
+          tryDesktopNotify("📚 Buchportal", "{{ message }}");
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+</script>
+
+
+<p><a href="{{ url_for('main.dashboard') }}">🔙 Zurück zum Dashboard</a></p>
+
+</body>
+</html>

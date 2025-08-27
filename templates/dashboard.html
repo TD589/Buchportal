@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <img src="{{ url_for('static', filename='ancientb.webp') }}?v={{ cache_bust }}" alt="Hintergrundbild"
+     style="position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -1; opacity: 0.25;">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ cache_bust }}">
+</head>
+<body>
+<h1>Hallo {{ user.name or user.email }}</h1>
+<a href="{{ url_for('auth.logout') }}" class="logout-button">🚪 Logout</a>
+<p>Letzter Login: {{ user.last_login.strftime('%d.%m.%Y %H:%M') if user.last_login else "–" }}</p>
+<a class="btn-back" href="{{ url_for('book.book_list') }}">📚 Bücher entdecken</a><br><br>
+
+
+<a href="{{ url_for('user.profile') }}">Profil bearbeiten</a>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class="flashes">
+      {% for category, message in messages %}
+        <li class="{{ category }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+{% if user.role == "admin" %}
+    <br><br>
+    <a href="{{ url_for('admin.userlist') }}">👥 Benutzerverwaltung</a><br>
+    <a href="{{ url_for('admin.book_list') }}">📚 Bücher verwalten</a><br>
+    <a href="{{ url_for('admin.send_push') }}">📣 Pushnachricht senden</a>
+{% endif %}
+<br><br><br><br><br>
+<h3 style="color : #daa520; font-weight: bold;" >Hinweise und Tipps</h3>
+<ol class="highlighted-list">
+<li> In <strong> "Text markieren" </strong> wurde eine Suchfunktion ergänzt, um das finden der betroffenen Pasasge zu <strong> erleichtern </strong> </li>
+<li> Es wurden <span style="font-weight: bold; text-decoration: underline;">Anzeigeoptimierungen</span> vorgenommen.😊</li>
+<li> Weitere Funktionen (Antwort-Funktion, Feedback-Funktion, Profileinstellungen) werden bald folgen. </li>
+</ol>
+</body>
+</html>
