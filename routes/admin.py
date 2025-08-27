@@ -1,12 +1,13 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_required, current_user
-from models import User, db
-from models import Book
+from models import User, db, Book, BookVersion
 from datetime import datetime
-from flask import render_template, request, redirect, url_for, flash
-from firebase.firebase_push import send_push_notification
+try:
+    from firebase.firebase_push import send_push_notification
+except ImportError:
+    def send_push_notification(title, body):
+        raise ImportError("Firebase not configured")
 from werkzeug.security import generate_password_hash
-from models import BookVersion
 
 
 admin_bp = Blueprint("admin", __name__, template_folder="../templates")
@@ -17,7 +18,11 @@ admin_bp = Blueprint("admin", __name__, template_folder="../templates")
 def userlist():
     if current_user.role != "admin":
         return "Zugriff verweigert", 403
-    users = User.query.all()
+    page = request.args.get('page', 1, type=int)
+    per_page = 20  # Anzahl Benutzer pro Seite
+    users = User.query.paginate(
+        page=page, per_page=per_page, error_out=False
+    )
     return render_template("admin_users.html", users=users)
 
 #test_benachrichtigung
@@ -69,7 +74,11 @@ def create_user():
 def book_list():
     if current_user.role != "admin":
         return "Zugriff verweigert", 403
-    books = Book.query.all()
+    page = request.args.get('page', 1, type=int)
+    per_page = 15  # Anzahl Bücher pro Seite
+    books = Book.query.paginate(
+        page=page, per_page=per_page, error_out=False
+    )
     return render_template("admin_books.html", books=books)
 
 # Buch erstellen
@@ -103,7 +112,6 @@ def edit_book(book_id):
         book.content = request.form["content"]
 
         # 🆕 Sicherheitskopie als Version
-        from models import BookVersion  # Import sicherstellen
         new_version = BookVersion(book_id=book.id, content=book.content)
         db.session.add(new_version)
 
@@ -138,7 +146,11 @@ def book_versions(book_id):
     if current_user.role != "admin":
         return "Zugriff verweigert", 403
     book = Book.query.get_or_404(book_id)
-    versions = BookVersion.query.filter_by(book_id=book_id).order_by(BookVersion.id.desc()).all()
+    page = request.args.get('page', 1, type=int)
+    per_page = 10  # Anzahl Versionen pro Seite
+    versions = BookVersion.query.filter_by(book_id=book_id).order_by(
+        BookVersion.id.desc()
+    ).paginate(page=page, per_page=per_page, error_out=False)
     return render_template("admin_book_versions.html", book=book, versions=versions)
 
 # Vesionen wiederherstellen
@@ -149,6 +161,7 @@ def restore_version(version_id):
         return "Zugriff verweigert", 403
     version = BookVersion.query.get_or_404(version_id)
     book = version.book
+    book.content = version.content
     book.formatted_content = version.content
     db.session.commit()
     flash("Version erfolgreich wiederhergestellt.")
@@ -172,14 +185,15 @@ def delete_book(book_id):
 @login_required
 def send_push():
     if request.method == 'POST':
-        print("[DEBUG] Formular wurde abgeschickt")
         title = request.form['title']
         body = request.form['body']
         try:
             response = send_push_notification(title, body)
             flash(f"Push gesendet: {response}", "success")
+        except ImportError:
+            flash("Firebase Push-Service nicht verfügbar", "warning")
         except Exception as e:
-            flash(f"Fehler beim Senden: {e}", "danger")
+            flash(f"Fehler beim Senden: {str(e)}", "danger")
         return redirect(url_for('admin.send_push'))
 
     return render_template('admin_send_push.html', user=current_user)

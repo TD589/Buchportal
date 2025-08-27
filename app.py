@@ -9,6 +9,8 @@ from routes.book import book_bp
 from flask_migrate import Migrate
 from datetime import datetime
 from dotenv import load_dotenv
+import logging
+import os
 load_dotenv()
 
 
@@ -17,6 +19,22 @@ mail = Mail()
 
 app = Flask(__name__, static_url_path='/buchportal/static')
 app.config.from_object(Config)
+
+# Logging konfigurieren
+if not app.debug:
+    log_level = os.environ.get('LOG_LEVEL', 'INFO').upper()
+    log_file = os.environ.get('LOG_FILE', 'buchportal.log')
+    
+    logging.basicConfig(
+        level=getattr(logging, log_level),
+        format='%(asctime)s %(levelname)s %(name)s %(message)s',
+        handlers=[
+            logging.FileHandler(log_file),
+            logging.StreamHandler()
+        ]
+    )
+    app.logger.setLevel(getattr(logging, log_level))
+    app.logger.info('Buchportal startup')
 
 db.init_app(app)
 migrate = Migrate(app, db)

@@ -9,9 +9,11 @@ book_bp = Blueprint("book", __name__, template_folder="../templates")
 @book_bp.route("/books")
 @login_required
 def book_list():
-    books = Book.query.all()
-    for book in books:
-        book.cover_url = url_for('static', filename=f'covers/{book.id}.png')
+    page = request.args.get('page', 1, type=int)
+    per_page = 12  # Anzahl Bücher pro Seite
+    books = Book.query.paginate(
+        page=page, per_page=per_page, error_out=False
+    )
     return render_template("book_list.html", books=books)
 
 @book_bp.route("/books/<int:book_id>", methods=["GET", "POST"])

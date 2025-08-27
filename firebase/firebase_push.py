@@ -3,21 +3,16 @@ import firebase_admin
 from firebase_admin import credentials, messaging
 
 # Initialisiere Firebase nur einmal
-if not firebase_admin._apps:
-   # cred_path = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
-    cred_path = "/var/www/buchportal/firebase/firebase_service_account.json"
-    cred = credentials.Certificate(cred_path)
-    firebase_admin.initialize_app(cred)
+def _init_firebase():
+    if not firebase_admin._apps:
+        cred_path = "/var/www/buchportal/firebase/firebase_service_account.json"
+        if not os.path.exists(cred_path):
+            raise FileNotFoundError(f"Firebase config not found: {cred_path}")
+        cred = credentials.Certificate(cred_path)
+        firebase_admin.initialize_app(cred)
 
 def send_push_notification(title, body, topic="all"):
-    print("[DEBUG] ENV TEST:", os.getenv("GOOGLE_APPLICATION_CREDENTIALS"))
-
-    print("[DEBUG] Funktion wurde aufgerufen")
-
-    cred_path_debug = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
-    print("[DEBUG] CREDENTIAL PATH:", cred_path_debug)
-
-    open("/tmp/push_debug.txt", "w").write("Push-Funktion wurde betreten\n")
+    _init_firebase()  # Initialisiere Firebase nur bei Bedarf
 
     message = messaging.Message(
         notification=messaging.Notification(
